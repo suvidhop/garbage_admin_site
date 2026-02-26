@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #10b981;       /* Vibrant Mint */
+  --primary-dark: #059669;  /* Deep Green */
+  --primary-light: #ecfdf5; /* Soft Mint BG */
+  --bg-color: #f8fafc;      /* Cool Gray Background */
+  --text-main: #1e293b;     /* Slate 800 */
+  --text-muted: #64748b;    /* Slate 500 */
+  --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --sidebar-width: 280px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- LAYOUT --- */
+.admin-layout { display: flex; min-height: 100vh; background: #f0fdf4; } /* Subtle Green Tint */
+
+.sidebar {
+  width: var(--sidebar-width);
+  background: white;
+  height: 100vh;
+  position: fixed;
+  left: 0; top: 0;
+  border-right: 1px solid #e2e8f0;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+  box-shadow: 4px 0 24px rgba(0,0,0,0.02);
+}
+
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 40px;
+  max-width: 1600px; /* Centered content on huge screens */
+}
+
+/* --- CARDS & CONTAINERS --- */
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 25px;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* --- TYPOGRAPHY --- */
+h1 { font-size: 28px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
+h2 { font-size: 20px; font-weight: 600; color: #334155; margin-bottom: 20px; }
+p { color: var(--text-muted); line-height: 1.6; }
+
+/* --- TABLES --- */
+table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+th { text-align: left; padding: 15px 20px; color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+td { background: white; padding: 20px; font-size: 15px; color: #334155; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; }
+tr td:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; border-left: 1px solid #f1f5f9; }
+tr td:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; border-right: 1px solid #f1f5f9; }
+
+/* --- BADGES --- */
+.badge { padding: 6px 12px; border-radius: 30px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.badge-green { background: #dcfce7; color: #166534; }
+.badge-red { background: #fee2e2; color: #991b1b; }
+.badge-blue { background: #dbeafe; color: #1e40af; }
+.badge-yellow { background: #fef3c7; color: #92400e; }
+
+/* --- BUTTONS --- */
+.btn {
+  padding: 12px 24px; border-radius: 12px; border: none; cursor: pointer;
+  font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all 0.2s;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+.btn-icon { padding: 10px; border-radius: 10px; min-width: 40px; height: 40px; }
+
+/* --- FORMS --- */
+.input {
+  width: 100%; padding: 16px; border: 2px solid #e2e8f0; border-radius: 12px;
+  font-size: 15px; margin-bottom: 20px; box-sizing: border-box; background: #f8fafc;
+  transition: border-color 0.2s, background 0.2s;
+}
+.input:focus { border-color: var(--primary); background: white; outline: none; }
+
+/* --- MODAL --- */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 100;
+}
+.modal {
+  background: white; padding: 40px; border-radius: 24px; width: 600px; max-width: 95%;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: modalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes modalPop { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
