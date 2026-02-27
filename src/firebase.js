@@ -4,7 +4,7 @@ import { getAuth } from "firebase/auth";
 import { getDatabase } from "firebase/database"; // CHANGED: Realtime Database
 
 const firebaseConfig = {
-  apiKey: "AIzaSyC9XfdAcp8VP6pzfPbDDrj56Abnv2Xts6Q",
+  apiKey: "enter your apikey",
   authDomain: "garbage-management-app-f2d24.firebaseapp.com",
   databaseURL: "https://garbage-management-app-f2d24-default-rtdb.asia-southeast1.firebasedatabase.app", // YOUR RTDB URL
   projectId: "garbage-management-app-f2d24",
